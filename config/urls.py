@@ -26,6 +26,13 @@ def api_info(request):
     )
 
 
+def docs(request):
+    docs_file = FRONTEND_DIR / "docs.html"
+    if not docs_file.exists():
+        return api_info(request)
+    return FileResponse(open(docs_file, "rb"), content_type="text/html")
+
+
 def index(request):
     index_file = FRONTEND_DIR / "index.html"
     if not index_file.exists():
@@ -36,6 +43,7 @@ def index(request):
 urlpatterns = [
     path("health", health),
     path("api", api_info),
+    path("docs", docs),
     path("ocr/", include("ocr_api.urls")),
     path("static/<path:path>", serve, {"document_root": FRONTEND_DIR}),
     re_path(r"^$", index),

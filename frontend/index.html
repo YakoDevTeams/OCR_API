@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/static/css/styles.css?v=0.7.8" />
+    <link rel="stylesheet" href="/static/css/styles.css?v=0.8.0" />
   </head>
   <body>
     <div class="page">
@@ -20,7 +20,7 @@
         <div class="brand">
           <img
             class="brand-logo"
-            src="/static/assets/Logo_yako_blanc.png"
+            src="/static/assets/Logo_yako.png"
             alt="Yako Africa Assurances Vie"
             width="168"
             height="48"
@@ -30,6 +30,9 @@
             <p class="brand-tag">Extraction structurée des documents d'identité</p>
           </div>
         </div>
+        <nav class="top-nav">
+          <a class="nav-pill" href="/docs">Documentation API</a>
+        </nav>
         <label class="api-field">
           <span>API</span>
           <input
@@ -44,6 +47,13 @@
 
       <main class="layout">
         <section class="panel upload-panel">
+          <div class="steps" aria-hidden="true">
+            <span class="step is-active">1 · Importer</span>
+            <span class="step-arrow">→</span>
+            <span class="step">2 · Analyser</span>
+            <span class="step-arrow">→</span>
+            <span class="step">3 · Résultats</span>
+          </div>
           <h1>Analyser un document</h1>
           <p class="lead">
             Importez une image ou prenez une photo du recto et du verso, puis lancez l’OCR.
@@ -51,7 +61,7 @@
           </p>
 
           <div class="doc-switch" aria-label="Détection du type de document">
-            <label class="doc-label">Type de document :</label>
+            <label class="doc-label" for="docTypeSelect">Type de document :</label>
             <select id="docTypeSelect" class="doc-select">
               <option value="auto">Détection automatique (CNI, Passeport, CMU, Permis, RIB)</option>
               <option value="cni">CNI</option>
@@ -125,7 +135,8 @@
 
             <div class="actions">
               <button type="submit" id="submitBtn" class="btn-primary">
-                Extraire les informations
+                <span class="btn-label">Extraire les informations</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
               </button>
               <button type="button" id="resetBtn" class="btn-ghost">Réinitialiser</button>
             </div>
@@ -181,6 +192,6 @@
       </div>
     </div>
 
-    <script src="/static/js/app.js?v=0.7.7"></script>
+    <script src="/static/js/app.js?v=0.8.0"></script>
   </body>
 </html>

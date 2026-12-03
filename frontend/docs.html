@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCR_API — Documentation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/static/assets/favicon_yako.png">
+  <style>
+    :root {
+      --yako-dark: #06401E;
+      --yako-amber: #F7A400;
+      --yako-green: #0C8142;
+      --yako-light: #E8F5EE;
+    }
+    body { background-color: var(--yako-light); }
+    .navbar-yako { background-color: var(--yako-dark); }
+    .navbar-yako .navbar-brand, .navbar-yako .nav-link { color: #fff; }
+    .navbar-yako .nav-link:hover { color: var(--yako-amber); }
+    .brand-logo { height: 38px; width: auto; border-radius: 8px; background: #fff; padding: 0.2rem 0.45rem; }
+    .hero { background: linear-gradient(135deg, var(--yako-dark), var(--yako-green)); color: #fff; }
+    .hero h1 { color: var(--yako-amber); }
+    .card { border: none; border-radius: 12px; box-shadow: 0 2px 10px rgba(6,64,30,.08); }
+    .card-header-yako { background-color: var(--yako-dark); color: #fff; border-radius: 12px 12px 0 0 !important; }
+    .badge-yako { background-color: var(--yako-green); }
+    .badge-amber { background-color: var(--yako-amber); color: var(--yako-dark); }
+    code, pre { background-color: #fff; border-radius: 6px; }
+    pre { padding: 1rem; border: 1px solid #d7e8dd; }
+    .endpoint-path { font-family: monospace; background: var(--yako-light); padding: .15rem .5rem; border-radius: 6px; color: var(--yako-dark); }
+    #responseBox { max-height: 480px; overflow: auto; }
+    .btn-yako { background-color: var(--yako-green); border-color: var(--yako-green); color: #fff; }
+    .btn-yako:hover { background-color: var(--yako-dark); border-color: var(--yako-dark); color: #fff; }
+    .btn-outline-yako { border-color: var(--yako-green); color: var(--yako-green); }
+    .btn-outline-yako:hover { background-color: var(--yako-green); color: #fff; }
+    footer { background-color: var(--yako-dark); color: #cfe6d8; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-yako">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="/">
+      <img class="brand-logo" src="/static/assets/Logo_yako.png" alt="Yako" width="120" height="38">
+      OCR API
+    </a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto text-white">
+        <li class="nav-item"><a class="nav-link" href="/">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/docs">Documentation</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" id="navHealth">Health</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero py-5">
+  <div class="container">
+    <h1 class="display-6 fw-bold">Documentation API</h1>
+    <p class="lead mb-0">Extraction OCR des documents d'identité ivoiriens : CNI, passeport, carte CMU, permis de conduire, RIB.</p>
+  </div>
+</header>
+
+<main class="container py-5">
+
+  <!-- Vue d'ensemble -->
+  <section class="mb-5">
+    <h2 class="h4 fw-bold" style="color: var(--yako-dark);">Vue d'ensemble</h2>
+    <p>L'API <strong>OCR_API</strong> reçoit des images de documents (recto et/ou verso) et retourne les champs extraits au format JSON.</p>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title" style="color: var(--yako-green);">Base URL</h5>
+            <p class="card-text"><span class="endpoint-path" id="baseUrl">…</span></p>
+            <p class="text-muted small mb-0">Toutes les requêtes sont <code>multipart/form-data</code>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title" style="color: var(--yako-green);">Formats acceptés</h5>
+            <p class="card-text"><code>jpg</code>, <code>jpeg</code>, <code>png</code>, <code>webp</code></p>
+            <p class="text-muted small mb-0">Content-Type image/* ou extension valide.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title" style="color: var(--yako-green);">Types de documents</h5>
+            <p class="card-text"><code>cni</code>, <code>passeport</code>, <code>cmu</code>, <code>permis</code>, <code>rib</code></p>
+            <p class="text-muted small mb-0">Détection automatique sur <code>/ocr/document</code>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Endpoints -->
+  <section class="mb-5">
+    <h2 class="h4 fw-bold" style="color: var(--yako-dark);">Endpoints</h2>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle bg-white">
+        <thead style="background-color: var(--yako-dark); color:#fff;">
+          <tr><th>Méthode</th><th>Route</th><th>Description</th><th>Entrées</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-yako">POST</span></td>
+            <td><span class="endpoint-path">/ocr/document</span></td>
+            <td>Détection automatique puis extraction (CNI, passeport, CMU, permis ou RIB)</td>
+            <td><code>recto</code> + <code>verso</code> (fichiers)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-yako">POST</span></td>
+            <td><span class="endpoint-path">/ocr/rib</span></td>
+            <td>Extraction d'un RIB (recto seul)</td>
+            <td><code>recto</code> (fichier)</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-yako">POST</span></td>
+            <td><span class="endpoint-path">/ocr/cni</span></td>
+            <td>Extraction CNI directe (sans détection)</td>
+            <td><code>recto</code> + <code>verso</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-yako">POST</span></td>
+            <td><span class="endpoint-path">/ocr/passeport</span></td>
+            <td>Extraction passeport directe</td>
+            <td><code>recto</code> + <code>verso</code></td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-amber">GET</span></td>
+            <td><span class="endpoint-path">/health</span></td>
+            <td>Healthcheck</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-amber">GET</span></td>
+            <td><span class="endpoint-path">/api</span></td>
+            <td>Informations sur l'API</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Console de test -->
+  <section class="mb-5" id="consoleSection">
+    <h2 class="h4 fw-bold" style="color: var(--yako-dark);">Console de test</h2>
+    <div class="card">
+      <div class="card-header card-header-yako fw-semibold">Tester un endpoint</div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label fw-semibold" style="color: var(--yako-dark);">Endpoint</label>
+            <select id="endpoint" class="form-select">
+              <option value="/ocr/document">POST /ocr/document (auto)</option>
+              <option value="/ocr/rib">POST /ocr/rib</option>
+              <option value="/ocr/cni">POST /ocr/cni</option>
+              <option value="/ocr/passeport">POST /ocr/passeport</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold" style="color: var(--yako-dark);">Image recto</label>
+            <input type="file" id="fileRecto" class="form-control" accept="image/jpeg,image/png,image/webp">
+          </div>
+          <div class="col-md-4" id="versoGroup">
+            <label class="form-label fw-semibold" style="color: var(--yako-dark);">Image verso</label>
+            <input type="file" id="fileVerso" class="form-control" accept="image/jpeg,image/png,image/webp">
+          </div>
+        </div>
+        <div class="mt-3 d-flex gap-2">
+          <button class="btn btn-yako" id="btnSend">Envoyer la requête</button>
+          <button class="btn btn-outline-yako" id="btnHealth">Tester /health</button>
+          <button class="btn btn-outline-secondary" id="btnClear">Effacer</button>
+        </div>
+        <div id="responseMeta" class="mt-3"></div>
+        <pre id="responseBox" class="mt-2 d-none"></pre>
+      </div>
+    </div>
+    <div class="alert alert-info mt-3 mb-0">
+      <strong>Astuce :</strong> le premier appel OCR peut être long (chargement des modèles). Les formats acceptés : jpg, jpeg, png, webp.
+    </div>
+  </section>
+
+  <!-- Exemples -->
+  <section class="mb-5">
+    <h2 class="h4 fw-bold" style="color: var(--yako-dark);">Exemples</h2>
+
+    <h5 class="mt-4" style="color: var(--yako-green);">Requête (cURL)</h5>
+    <pre>curl -X POST http://127.0.0.1:8765/ocr/document \
+  -F "recto=@recto.jpg;type=image/jpeg" \
+  -F "verso=@verso.jpg;type=image/jpeg"</pre>
+
+    <h5 class="mt-4" style="color: var(--yako-green);">Réponse succès (extrait CNI)</h5>
+    <pre>{
+  "document_type": "cni",
+  "numero": "CI0123456789",
+  "prenoms": "JEAN MARC",
+  "nom": "KOUASSI",
+  "date_naissance": "1990-05-12",
+  "sexe": "M",
+  "taille": "1,75",
+  "nni": "1234567890123",
+  "champs_manquants": ["profession", "date_emission"],
+  "raw_text": { "recto": "...", "verso": "..." },
+  "recto": { "content_type": "image/jpeg", "base64": "...", "width": 1200, "height": 800 },
+  "verso": { ... }
+}</pre>
+
+    <h5 class="mt-4" style="color: var(--yako-green);">Codes HTTP</h5>
+    <ul>
+      <li><code>200</code> — extraction réussie</li>
+      <li><code>400</code> — fichier manquant ou type non supporté</li>
+      <li><code>422</code> — validation impossible (champs critiques absents, type de document non reconnu)</li>
+      <li><code>500</code> — erreur interne de traitement OCR</li>
+    </ul>
+
+    <h5 class="mt-4" style="color: var(--yako-green);">Réponse erreur</h5>
+    <pre>{ "detail": "Type de document non reconnu. Fournissez une CNI, un passeport, une carte CMU, un permis de conduire ou un RIB avec le titre ou la zone MRZ lisible." }</pre>
+  </section>
+
+</main>
+
+<footer class="py-4 text-center">
+  <div class="container small">
+    Yako OCR API — Cognition · propulsé par Django + RapidOCR / PaddleOCR
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const endpointSelect = document.getElementById("endpoint");
+  const fileRecto = document.getElementById("fileRecto");
+  const fileVerso = document.getElementById("fileVerso");
+  const versoGroup = document.getElementById("versoGroup");
+  const btnSend = document.getElementById("btnSend");
+  const btnHealth = document.getElementById("btnHealth");
+  const btnClear = document.getElementById("btnClear");
+  const responseMeta = document.getElementById("responseMeta");
+  const responseBox = document.getElementById("responseBox");
+
+  document.getElementById("baseUrl").textContent = location.origin;
+
+  // /ocr/rib n'a besoin que du recto
+  function syncVersoVisibility() {
+    const ribOnly = endpointSelect.value === "/ocr/rib";
+    versoGroup.style.opacity = ribOnly ? "0.4" : "1";
+    if (ribOnly) fileVerso.value = "";
+  }
+  endpointSelect.addEventListener("change", syncVersoVisibility);
+  syncVersoVisibility();
+
+  function showResponse(status, data, elapsedMs) {
+    const ok = status >= 200 && status < 300;
+    responseMeta.innerHTML =
+      `<span class="badge ${ok ? "bg-success" : "bg-danger"}">HTTP ${status}</span> ` +
+      `<span class="text-muted small">${elapsedMs} ms</span>`;
+    responseBox.classList.remove("d-none");
+    responseBox.textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);
+  }
+
+  function showError(message) {
+    responseMeta.innerHTML = `<span class="badge bg-danger">ERREUR</span>`;
+    responseBox.classList.remove("d-none");
+    responseBox.textContent = message;
+  }
+
+  btnSend.addEventListener("click", async () => {
+    const endpoint = endpointSelect.value;
+    const ribOnly = endpoint === "/ocr/rib";
+    if (!fileRecto.files.length) {
+      showError("Veuillez sélectionner au moins l'image recto.");
+      return;
+    }
+    if (!ribOnly && !fileVerso.files.length) {
+      showError("Veuillez sélectionner l'image verso (ou choisir /ocr/rib).");
+      return;
+    }
+
+    const fd = new FormData();
+    fd.append("recto", fileRecto.files[0]);
+    if (!ribOnly && fileVerso.files.length) fd.append("verso", fileVerso.files[0]);
+
+    btnSend.disabled = true;
+    btnSend.textContent = "Traitement OCR en cours…";
+    responseMeta.innerHTML = `<span class="badge bg-warning text-dark">OCR en cours…</span>`;
+
+    const t0 = performance.now();
+    try {
+      const res = await fetch(endpoint, { method: "POST", body: fd });
+      const elapsed = Math.round(performance.now() - t0);
+      let data;
+      const text = await res.text();
+      try { data = JSON.parse(text); } catch { data = text; }
+      showResponse(res.status, data, elapsed);
+    } catch (err) {
+      showError(String(err));
+    } finally {
+      btnSend.disabled = false;
+      btnSend.textContent = "Envoyer la requête";
+    }
+  });
+
+  async function runHealthCheck() {
+    const t0 = performance.now();
+    try {
+      const res = await fetch("/health");
+      const elapsed = Math.round(performance.now() - t0);
+      const data = await res.json();
+      showResponse(res.status, data, elapsed);
+      document.getElementById("consoleSection").scrollIntoView({ behavior: "smooth" });
+    } catch (err) {
+      showError(String(err));
+    }
+  }
+
+  document.getElementById("navHealth").addEventListener("click", (e) => {
+    e.preventDefault();
+    runHealthCheck();
+  });
+
+  btnHealth.addEventListener("click", runHealthCheck);
+
+  btnClear.addEventListener("click", () => {
+    fileRecto.value = "";
+    fileVerso.value = "";
+    responseBox.classList.add("d-none");
+    responseMeta.innerHTML = "";
+  });
+</script>
+</body>
+</html>

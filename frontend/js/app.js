@@ -794,6 +794,7 @@
     }
 
     submitBtn.disabled = true;
+    submitBtn.classList.add("is-loading");
     setStatus("Analyse OCR en cours… cela peut prendre quelques secondes.");
 
     try {
@@ -837,6 +838,7 @@
       setStatus(err.message || "Échec de la requête.", "is-error");
     } finally {
       submitBtn.disabled = false;
+      submitBtn.classList.remove("is-loading");
     }
   });
 

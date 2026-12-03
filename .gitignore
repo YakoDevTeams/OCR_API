@@ -42,6 +42,7 @@ desktop.ini
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+tests/
 
 # Logs & runtime
 *.log
